@@ -1,0 +1,127 @@
+.chat-container {
+  width: 450px;
+  margin: 50px auto;
+  border: 2px solid #0E73B9;
+  border-radius: 10px;
+  padding: 20px;
+  background: #FFFFFF;
+  font-family: Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+
+h2 {
+  color: #0E73B9;
+  text-align: center;
+}
+
+.chat-box {
+  height: 350px;
+  overflow-y: auto;
+  border: 1px solid #0E73B9;
+  border-radius: 5px;
+  padding: 10px;
+  background: #FFFFFF;
+  margin-bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  scroll-behavior: smooth;
+}
+
+.chat-message {
+  padding: 10px 15px;
+  border-radius: 15px;
+  max-width: 75%;
+  animation: fadeIn 0.3s forwards;
+  word-wrap: break-word;
+}
+
+.chat-message.user {
+  background-color: #0E73B9;
+  color: #FFFFFF;
+  align-self: flex-end;
+}
+
+.chat-message.bot {
+  background-color: #FFFFFF;
+  border: 1px solid #0E73B9;
+  color: #0E73B9;
+  align-self: flex-start;
+}
+
+.message-header {
+  font-size: 0.8rem;
+  margin-bottom: 5px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.message-text {
+  word-wrap: break-word;
+}
+
+.time {
+  color: #0E73B9;
+}
+
+.typing::after {
+  content: '...';
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%, 50%, 100% { content: ''; }
+  25% { content: '.'; }
+  75% { content: '..'; }
+}
+
+.quick-replies {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.quick-replies button {
+  padding: 5px 10px;
+  background-color: #0E73B9;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.quick-replies button:hover {
+  opacity: 0.8;
+}
+
+.chat-input {
+  display: flex;
+  gap: 10px;
+}
+
+.chat-input input {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #0E73B9;
+  border-radius: 5px;
+  color: #0E73B9;
+}
+
+.chat-input button {
+  padding: 10px 15px;
+  background-color: #0E73B9;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.chat-input button:hover {
+  opacity: 0.8;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
